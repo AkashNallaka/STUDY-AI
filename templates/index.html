@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDY AI - Student Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+<link rel="icon"
+      type="image/svg+xml"
+      href="{{ url_for('static', filename='favicon.svg') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            <span>STUDY AI</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="#overview" class="nav-link active">🏠 Dashboard</a>
+            <a href="#ai-chat" class="nav-link">🤖 AI Assistant</a>
+            <a href="#notes" class="nav-link">📝 Smart Notes</a>
+            <a href="#quiz" class="nav-link">📚 Quiz Generator</a>
+            <a href="#planner" class="nav-link">📅 Study Planner</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <strong>Student</strong>
+                    <small>Learning Account</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-button" id="menuButton">☰</button>
+
+            <div>
+                <h2>Student Dashboard</h2>
+                <p id="todayDate">Welcome back!</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="notification">🔔</span>
+                <div class="top-avatar">S</div>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="small-label">YOUR LEARNING SPACE</span>
+                    <h1>Welcome to STUDY AI! 👋</h1>
+                    <p>Your personal AI assistant is ready to help you learn smarter.</p>
+                    <a href="#ai-chat" class="primary-button">Explore AI Assistant →</a>
+                </div>
+
+                <div class="welcome-emoji">🎓</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Your Learning Overview</h2>
+                    <p>Keep track of your study progress.</p>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">📚</div>
+                    <p>Subjects</p>
+                    <h2>6</h2>
+                    <small>Your learning subjects</small>
+                </div>
+    <div class="stat-card">
+    <div class="stat-icon blue">📝</div>
+    <p>Notes Created</p>
+    <h2 id="notesCount">0</h2>
+    <small>Saved study notes</small>
+</div>
+    <div class="stat-card">
+    <div class="stat-icon orange">🎯</div>
+    <p>Quizzes Completed</p>
+    <h2 id="quizzesCount">0</h2>
+    <small>Practice makes perfect</small>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon green">⏱️</div>
+    <p>Study Hours</p>
+    <h2 id="studyHoursCount">0</h2>
+    <small>Total learning time</small>
+</div>
+ </div>
+<!-- STUDY TIMER -->
+<div class="study-timer-container">
+    <h2>⏱️ Study Timer</h2>
+    <p>Track the time you spend learning.</p>
+    <h1 id="studyTimerDisplay">00:00:00</h1>
+    <button type="button" id="startStudyTimer">
+        ▶ Start Studying
+    </button>
+    <button type="button" id="stopStudyTimer">
+        ⏹ Stop Studying
+    </button>
+    <button id="restartStudyTimer" type="button">
+        🔄 Restart Timer
+    </button>
+    <p id="studyTimerStatus">Ready to study!</p>
+<!-- DAILY STUDY GOAL -->
+<div class="daily-goal-container">
+    <h3>🎯 My Daily Study Goal</h3>
+    <p>Set your daily learning target.</p>
+    <label for="dailyGoalHours">Daily Goal (Hours)</label>
+    <input
+        type="number"
+        id="dailyGoalHours"
+        value="2"
+        min="0.5"
+        step="0.5"
+    >
+    <button type="button" id="saveDailyGoal">
+        Save Daily Goal
+    </button>
+    <h3 id="dailyGoalProgress">0% Completed</h3>
+    <div class="daily-goal-bar">
+        <div id="dailyGoalFill"></div>
+    </div>
+    <p id="dailyGoalStatus">
+        Start studying to reach your daily goal!
+    </p>
+</div>
+</div>
+            <!-- QUICK ACTIONS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Access</h2>
+                    <p>Choose what you want to do today.</p>
+                </div>
+            </div>
+
+            <div class="tools-grid">
+
+                <a href="#ai-chat" class="tool-card">
+                    <div class="tool-icon purple">🤖</div>
+                    <h3>AI Chat Assistant</h3>
+                    <p>Ask questions and understand difficult topics.</p>
+                    <span>Start Learning →</span>
+                </a>
+
+                <a href="#notes" class="tool-card">
+                    <div class="tool-icon blue">📝</div>
+                    <h3>Smart Notes</h3>
+                    <p>Create and organize your study notes.</p>
+                    <span>Open Notes →</span>
+                </a>
+
+                <a href="#quiz" class="tool-card">
+                    <div class="tool-icon orange">📚</div>
+                    <h3>AI Quiz Generator</h3>
+                    <p>Practice questions and test your knowledge.</p>
+                    <span>Take a Quiz →</span>
+                </a>
+
+                <a href="#planner" class="tool-card">
+                    <div class="tool-icon green">📅</div>
+                    <h3>Study Planner</h3>
+                    <p>Organize your timetable and daily goals.</p>
+                    <span>Plan Studies →</span>
+                </a>
+
+            </div>
+
+            <!-- BOTTOM SECTION -->
+            <div class="bottom-grid">
+
+                <div class="content-card">
+                    <h2>Today's Study Schedule</h2>
+                    <p class="muted">Your planned learning activities.</p>
+
+                    <div class="schedule-item">
+                        <span class="schedule-dot purple-dot"></span>
+                        <div>
+                            <strong>Python Programming</strong>
+                            <small>9:00 AM - 10:00 AM</small>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <span class="schedule-dot blue-dot"></span>
+                        <div>
+                            <strong>Web Development</strong>
+                            <small>11:00 AM - 12:00 PM</small>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <span class="schedule-dot orange-dot"></span>
+                        <div>
+                            <strong>AI and Machine Learning</strong>
+                            <small>2:00 PM - 3:00 PM</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Daily Motivation ✨</h2>
+                    <p class="motivation">
+                        "Success is the sum of small efforts repeated every day."
+                    </p>
+                    <p class="muted">Keep learning. Keep growing. Your future starts today!</p>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- AI CHAT ASSISTANT -->
+    <section id="ai-chat" class="feature-section">
+
+        <h2>🤖 AI Chat Assistant</h2>
+        <p>Ask questions and learn with your personal AI assistant.</p>
+
+        <div class="chat-container">
+
+            <!-- Chat messages -->
+            <div id="chatMessages" class="chat-messages">
+
+                <div class="bot-message">
+                    Hello! 👋 Welcome to STUDY AI.
+                    I am your personal learning assistant.
+                    Ask me any study question!
+                </div>
+
+            </div>
+
+        <!-- Question input -->
+            <form id="chatForm" class="chat-form">
+
+                <input
+                    type="text"
+                    id="userQuestion"
+                    placeholder="Type your question here..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="sendButton">
+                    Send
+                </button>
+            </form>
+        </div>
+    </section>
+<!-- SMART NOTES -->
+    <section id="notes" class="feature-section">
+    <h2>📝 Smart Notes</h2>
+    <p>Create, edit and organize your study notes.</p>
+    <div class="notes-container">
+        <h3>Create a New Note</h3>
+        <form id="notesForm">
+            <input
+                type="text"
+                id="noteTitle"
+                placeholder="Enter note title..."
+                required
+            >
+            <label for="noteSubject">Select Subject</label>
+            <select id="noteSubject" required>
+            <option value="">Choose a subject</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="Other">Other</option>
+            </select>
+            <textarea
+                id="noteContent"
+                placeholder="Write your study notes here..."
+                rows="6"
+                required
+            ></textarea>
+            <button type="submit" id="saveNoteButton">
+                Save Note
+            </button>
+        </form>
+    </div>
+    <!-- Search outside the folder -->
+<input
+    type="text"
+    id="searchNotes"
+    placeholder="🔍 Search your saved notes..."
+>
+<!-- Subject folders -->
+<div class="subject-folders">
+    <button type="button" class="subject-filter active" data-subject="All">📁 All Notes</button>
+    <button type="button" class="subject-filter" data-subject="Python">🐍 Python</button>
+    <button type="button" class="subject-filter" data-subject="Java">☕ Java</button>
+    <button type="button" class="subject-filter" data-subject="HTML">🌐 HTML</button>
+    <button type="button" class="subject-filter" data-subject="CSS">🎨 CSS</button>
+    <button type="button" class="subject-filter" data-subject="Other">📂 Other</button>
+</div>
+<!-- Saved Notes Folder -->
+<button type="button" id="toggleSavedNotes" class="folder-button">
+    📁 My Saved Notes
+    <span id="folderArrow">▶</span>
+</button>
+<!-- Notes appear here -->
+<div id="savedNotesPanel" style="display: none;">
+    <div id="savedNotes">
+        <p>No notes saved yet.</p>
+    </div>
+</div>
+</section>
+<!-- AI QUIZ GENERATOR -->
+<section id="quiz" class="feature-section">
+    <h2>📚 AI Quiz Generator</h2>
+    <p>Generate practice questions and test your knowledge.</p>
+    <div class="quiz-container">
+        <h3>Create Your Quiz</h3>
+        <form id="quizForm">
+            <label for="quizTopic">Enter Your Topic</label>
+            <input
+                type="text"
+                id="quizTopic"
+                placeholder="Example: Python Basics"
+                required
+            >
+            <label for="quizCount">Number of Questions</label>
+            <select id="quizCount">
+                <option value="5">5 Questions</option>
+                <option value="10">10 Questions</option>
+                <option value="15">15 Questions</option>
+            </select>
+            <label for="quizDifficulty">Select Difficulty</label>
+            <select id="quizDifficulty">
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+            <button type="submit" id="generateQuizButton">
+                Generate AI Quiz
+            </button>
+        </form>
+        <div id="quizQuestions"></div>
+    </div>
+</section>
+<section id="planner" class="feature-section">
+    <h2>📅 Study Planner</h2>
+    <p>Organize your study timetable and assignments.</p>
+    <div class="planner-container">
+        <!-- STUDY PROGRESS TRACKER -->
+<div class="progress-container">
+    <h3>📊 My Study Progress</h3>
+
+    <div class="progress-stats">
+        <div class="progress-card">
+            <h2 id="totalTasks">0</h2>
+            <p>Total Tasks</p>
+        </div>
+
+        <div class="progress-card">
+            <h2 id="completedTasks">0</h2>
+            <p>Completed</p>
+        </div>
+        <div class="progress-card">
+            <h2 id="pendingTasks">0</h2>
+            <p>Pending</p>
+        </div>
+    </div>
+    <p id="progressPercentage">0% Completed</p>
+    <div class="progress-bar">
+        <div id="progressFill"></div>
+    </div>
+</div>
+
+<!-- STUDY CALENDAR -->
+<div class="calendar-container">
+
+    <h3>📅 My Study Calendar</h3>
+
+    <div class="calendar-header">
+        <button type="button" id="prevMonth">❮</button>
+        <h3 id="calendarMonth">November 2026</h3>
+        <button type="button" id="nextMonth">❯</button>
+    </div>
+    <div class="calendar-weekdays">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+    </div>
+    <div id="calendarDays" class="calendar-days"></div>
+    <div id="selectedDateTasks">
+        <p>Select a date to view your study tasks.</p>
+    </div>
+</div>
+<!-- STUDY REMINDERS -->
+<div class="reminder-container">
+    <h3>🔔 Study Reminders</h3>
+    <p>Get browser notifications for your study tasks.</p>
+    <button type="button" id="enableStudyReminders">
+        Enable Study Reminders
+    </button>
+    <p id="reminderStatus">Reminders are currently disabled.</p>
+</div>
+        <h3>➕ Add a New Study Task</h3>
+        <form id="plannerForm">
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="Enter your study task..."
+                required
+            >
+            <label for="taskSubject">Select Subject</label>
+            <select id="taskSubject" required>
+                <option value="">Choose a subject</option>
+                <option value="Python">Python</option>
+                <option value="Java">Java</option>
+                <option value="HTML">HTML</option>
+                <option value="CSS">CSS</option>
+                <option value="Other">Other</option>
+            </select>
+            <label for="taskDate">Study Date</label>
+            <input
+                type="date"
+                id="taskDate"
+                required
+            >
+            <label for="taskDescription">Task Description</label>
+            <textarea
+                id="taskDescription"
+                placeholder="Describe what you need to study..."
+                rows="4"
+                required
+            ></textarea>
+            <button type="submit" id="addTaskButton">
+                Add Study Task
+            </button>
+        </form>
+        <!-- Search Study Tasks -->
+<input
+    type="text"
+    id="searchStudyTasks"
+    placeholder="🔍 Search your study tasks..."
+>
+<!-- My Study Tasks Folder -->
+<button
+    type="button"
+    id="toggleStudyTasks"
+    class="folder-button"
+>
+    📁 My Study Tasks
+    <span id="studyTasksArrow">▶</span>
+</button>
+<!-- Saved Tasks Panel -->
+<div id="studyTasksPanel" style="display: none;">
+    <div id="studyTasks">
+        <p>No study tasks added yet.</p>
+    </div>
+</div>
+    </div>
+</section>
+        <footer>
+            <p>© 2026 STUDY AI | Your Personal Learning Companion</p>
+        </footer>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
