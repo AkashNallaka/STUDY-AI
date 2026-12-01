@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="18hEMclAo_BSx_FT_R8WvU8e0WCG2siWNC68ASj46vM"/>
     <title>STUDY AI - Student Dashboard</title>
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
@@ -11,19 +13,14 @@
       href="{{ url_for('static', filename='favicon.svg') }}">
 </head>
 <body>
-
 <div class="app-container">
-
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
-
         <div class="logo">
             <span class="logo-icon">✦</span>
             <span>STUDY AI</span>
         </div>
-
         <p class="menu-heading">MAIN MENU</p>
-
         <nav>
             <a href="#overview" class="nav-link active">🏠 Dashboard</a>
             <a href="#ai-chat" class="nav-link">🤖 AI Assistant</a>
@@ -31,7 +28,6 @@
             <a href="#quiz" class="nav-link">📚 Quiz Generator</a>
             <a href="#planner" class="nav-link">📅 Study Planner</a>
         </nav>
-
         <div class="sidebar-bottom">
             <div class="profile">
                 <div class="avatar">S</div>
@@ -41,29 +37,22 @@
                 </div>
             </div>
         </div>
-
     </aside>
-
     <!-- MAIN CONTENT -->
     <main class="main-content">
-
         <header class="topbar">
             <button class="menu-button" id="menuButton">☰</button>
-
             <div>
                 <h2>Student Dashboard</h2>
                 <p id="todayDate">Welcome back!</p>
             </div>
-
             <div class="topbar-right">
                 <span class="notification">🔔</span>
                 <div class="top-avatar">S</div>
             </div>
         </header>
-
         <!-- OVERVIEW -->
         <section id="overview">
-
             <div class="welcome-banner">
                 <div>
                     <span class="small-label">YOUR LEARNING SPACE</span>
@@ -71,7 +60,6 @@
                     <p>Your personal AI assistant is ready to help you learn smarter.</p>
                     <a href="#ai-chat" class="primary-button">Explore AI Assistant →</a>
                 </div>
-
                 <div class="welcome-emoji">🎓</div>
             </div>
 
@@ -251,10 +239,8 @@
                 </div>
 
             </div>
-
         <!-- Question input -->
             <form id="chatForm" class="chat-form">
-
                 <input
                     type="text"
                     id="userQuestion"
